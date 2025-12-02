@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 💗</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #ffd6e8;
+            overflow-x: hidden;
+        }
+
+        /* Center Screen */
+        .center {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* Password Box */
+        #passwordScreen input {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 18px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        #passwordScreen button {
+            padding: 10px 22px;
+            border: none;
+            background: #ff87b6;
+            color: white;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #passwordError {
+            margin-top: 10px;
+            color: red;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Hidden content */
+        #mainContent {
+            display: none;
+            animation: fadeIn 1.4s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff4d95;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Cake Area */
+        #cakeSection {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #cakeImg {
+            width: 260px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+            transition: 0.4s;
+        }
+
+            #cakeImg.blowed {
+                opacity: 0.4;
+                filter: grayscale(70%);
+            }
+
+        .cake-btn {
+            padding: 12px 22px;
+            border: none;
+            background: #ff87b6;
+            color: white;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Gallery (kept bcz other parts depend on it but unused) */
+        .gallery {
+            display: none;
+        }
+
+        /* Envelope Letter */
+        #letterSection {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .envelope {
+            width: 220px;
+            height: 140px;
+            background: #ffb3cf;
+            margin: 0 auto;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .letter {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            width: 85%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            white-space: pre-wrap;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        /* Leo area */
+        #leoSection {
+            padding: 30px;
+            text-align: center;
+        }
+
+        #leoCat {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+            #leoCat:active {
+                transform: scale(1.2);
+            }
+
+        .leo-action-btn {
+            padding: 8px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 10px;
+            background: #ff87b6;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- PASSWORD SCREEN -->
+    <div id="passwordScreen" class="center">
+        <h1 style="color:#ff4d95;">🎀 Enter the Password 🎀</h1>
+        <input type="text" id="passInput" placeholder="Your nickname...">
+        <button onclick="checkPass()">Unlock</button>
+        <div id="passwordError">Wrong password 💗 Try again.</div>
+    </div>
+
+    <!-- MAIN CONTENT START -->
+    <div id="mainContent">
+
+        <h1 class="section-title">Happy Birthday 🎉💗</h1>
+
+        <!-- NEW CAKE WISH SECTION -->
+        <h2 class="section-title">Make a Wish 🎂💗</h2>
+
+        <div id="cakeSection">
+            <img id="cakeImg" src="C:\Users\mkazu\Downloads\pngegg.png">
+            <br>
+            <button class="cake-btn" onclick="blowCandle()">Blow Candle 🕯️💨</button>
+            <p id="cakeMsg" style="font-size:20px; color:#ff4d95; margin-top:15px;"></p>
+        </div>
+
+        <!-- LEO INTERACTION SECTION -->
+        <h2 class="section-title">Leo 🐾💗</h2>
+
+        <div id="leoSection">
+            <div id="leoCat">🐈</div>
+            <p id="leoMsg">Tap Leo to pet him 💗</p>
+
+            <button class="leo-action-btn" onclick="feedLeo()">Give Food 🍗</button>
+            <button class="leo-action-btn" onclick="loveLeo()">Give Love 💞</button>
+        </div>
+
+        <!-- LETTER SECTION -->
+        <h2 class="section-title">A Letter For You 💌</h2>
+
+        <div id="letterSection">
+            <div class="envelope" onclick="openLetter()"></div>
+
+            <div class="letter" id="realLetter">
+                Hey Happy birthday firstly and mn nazana ey doro cheez mn kota ikka e cheez ey kngey try kota ey chun banetaa traa raa chun laggeta i hope sharr ey laggeta lekin e cheez a wa tao mnaa raa doro cheez a ni charag ey rand ey goshey lekin i hope kee traa raa e surprise sharr laggeta e cheez a traa raa khushh kotaa sharr feel kanaeentaa anni b ikkaa maslayaa ni tokaa ma bittagi maslaa angaa b astaa yak degri yaad knag cheez kadi thoughts sharri naba yaldayag cheez mn b ami cheez a address knag lotaa kee tao mni wastaa sakk important ey sakk sak zyadaa or tai yaldayagg kadi nabi tai wasta ey kali words baa lekin mn esha goshgaya mni kirra meanings asti tao sakk sakk special ey mni wasta tao mni life ey janek ey joo mni gi mni wastai or mni ameshaa b gora ami b tai importance a prove kaa tao amesha ikka efforts dataa amesha kee e kana Hamdan wasta a kana Hamdan wastaa archi kana bas Hamdan wastaa tao wati baraya nasochey or infact birthday wastaa b ich tao lotetaa innaa tai wish balki ameshi kee ey asti goraa doro asti lekin cheez chu nayaa efforts wa bebaa doro jagayaa chee bebaa mnn traa raa b sharr feel biknaeen joo mmn sakk baaz nakhnaa b baaz kaar a karab b kana mni side a che ami galat ey lekin mnn traa raa sakk sakk zyada dost saraa i hope kee tai ey birthday sharr boroti doro cheez smoothly bebaa mn e cheez wati birthday yaa che b saari likkagaya angaa mni b nayatkaa lekin chari deema che b lekin ikka zana mn sajin zindagi srf traa dost darag a baa tai amesha cham a admire kngaa ba tai gomaa or waab baa cuddle kngaa baa or sakk sakkk traa raa dost darag a baa doyen yak degri yaa darag a bai mmn sakkk sakk zyada traa dost daraa sakk zyada mni jan i lovveee youuu sooo soooo muchh a lottt mn traa sakk miss b kana wati birthday ey roch or baki doro rocha Allah traa sakk khushh bikkaa tai zindagi yaa tai doro dreams a pora bikka tra raa sadness a che dheer bikkaa ameen ameen ameenn.
+                I lovveee youuuu soooo sooooo sooo muchhhh
+                With love
+                From,
+                Hamdan.
+            </div>
+        </div>
+
+        <!-- BONUS ENDING -->
+        <h2 class="section-title">Bonus Ending 🎀</h2>
+
+        <p style="text-align:center; font-size:20px; padding:20px;">
+            Made with love, just for you 💗
+        </p>
+
+    </div> <!-- END OF MAIN CONTENT -->
+
+    <script>
+        function checkPass() {
+            let p = document.getElementById("passInput").value.toLowerCase();
+
+            if (p === "nakchadi") {
+                document.getElementById("passwordScreen").style.display = "none";
+                document.getElementById("mainContent").style.display = "block";
+            } else {
+                document.getElementById("passwordError").style.display = "block";
+            }
+        }
+
+        function openLetter() {
+            document.getElementById("realLetter").style.display = "block";
+        }
+
+        function blowCandle() {
+            document.getElementById("cakeImg").classList.add("blowed");
+            document.getElementById("cakeMsg").innerText = "🎉 Your wish is on its way 💗";
+        }
+
+        let leoClicks = 0;
+        function feedLeo() {
+            document.getElementById("leoMsg").innerText = "Leo enjoyed the food 🍗💗";
+        }
+        function loveLeo() {
+            document.getElementById("leoMsg").innerText = "Leo loved your affection 💞";
+        }
+
+        document.getElementById("leoCat").addEventListener("click", () => {
+            leoClicks++;
+            document.getElementById("leoMsg").innerText = "Leo purrs " + "💗".repeat(leoClicks);
+        });
+    </script>
+
+</body>
+</html>
